@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* View Cart button styling */
+        .view-cart {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #FD5CA8;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Cart icon styling */
+        .view-cart i {
+            margin-right: 8px;
+        }
+
+        /* View Cart button hover effect */
+        .view-cart:hover {
+            background-color: #e04a80; /* Slightly darker shade for hover effect */
+        }
+
+        /* Cart styling */
+        .cart-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .cart-container h2 {
+            margin-top: 0;
+        }
+
+        .cart-container .cart-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-container .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-container .cart-item img {
+            max-width: 150px; /* Adjusted width */
+            max-height: 100px; /* Adjusted height */
+            object-fit: cover; /* Ensures the image covers the area without distortion */
+            border-radius: 5px;
+        }
+
+        .cart-container .cart-item .item-details {
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .cart-container .cart-item .remove-button {
+            background-color: #e04a80;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-container .cart-item .remove-button:hover {
+            background-color: #c93366;
+        }
+
+        .cart-container .form-group {
+            margin-bottom: 15px;
+        }
+
+        .cart-container .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .cart-container .form-group input, 
+        .cart-container .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .cart-container .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .cart-container .form-group button {
+            background-color: #FD5CA8;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-container .form-group button:hover {
+            background-color: #e04a80;
+        }
+
+        .cart-total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Cart</h1>
+        <a href="index.html" class="view-cart">
+            <i class="fas fa-home"></i> Home
+        </a>
+    </header>
+
+    <div class="cart-container">
+        <h2>Cart Summary</h2>
+        <!-- Cart items will be dynamically inserted here -->
+
+        <div class="form-group">
+            <label for="delivery-date">Preferred Delivery Date:</label>
+            <input type="date" id="delivery-date" name="delivery-date" required>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-total" id="cart-total">Total: R0.00</div>
+
+        <div class="form-group">
+            <label for="cellphone">Cellphone Number:</label>
+            <input type="tel" id="cellphone" name="cellphone" required>
+        </div>
+
+        <div class="form-group">
+            <label for="special-instructions">Special Instructions:</label>
+            <textarea id="special-instructions" name="special-instructions" placeholder="Add any specifications or instructions for your order..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Address:</label>
+            <input type="text" id="address" name="address" placeholder="Enter your address" required>
+            <button type="button" onclick="useCurrentLocation()">Use My Location</button>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NTLE Florist. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function useCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+                    // Use a reverse geocoding API to convert latitude/longitude to an address
+                    fetch(`https://api.opencagedata.com/geocode/v1/json?q=${latitude}+${longitude}&key=YOUR_API_KEY`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.results && data.results.length > 0) {
+                                document.getElementById('address').value = data.results[0].formatted;
+                            } else {
+                                alert('Could not retrieve address. Please enter it manually.');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching address:', error);
+                            alert('Error retrieving address. Please enter it manually.');
+                        });
+                }, function(error) {
+                    alert('Error getting location: ' + error.message);
+                });
+            } else {
+                alert('Geolocation is not supported by this browser.');
+            }
+        }
+
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartItems(); // Reload cart items after removal
+        }
+
+        function loadCartItems() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            let cartTotal = 0;
+
+            cartContainer.innerHTML = cart.map((item, index) => {
+                cartTotal += item.totalPrice;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="item-details">
+                            <h3>${item.name}</h3>
+                            <p>${item.description}</p>
+                            <p>Price: R${item.totalPrice.toFixed(2)}</p>
+                        </div>
+                        <button class="remove-button" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotalElement.innerText = `Total: R${cartTotal.toFixed(2)}`;
+        }
+
+        // Load cart items when the page loads
+        window.onload = function() {
+            loadCartItems();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowers & Cakes</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Header styling */
+        header {
+            position: relative;
+            background-color: #f5e1da;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Home and Cart button container */
+        .header-buttons {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Home button styling */
+        .home-button, .view-cart {
+            background-color: #FD5CA8;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Home icon styling */
+        .home-button i, .view-cart i {
+            margin-right: 8px;
+        }
+
+        /* Hover effect for buttons */
+        .home-button:hover {
+            background-color: #FD5CA8;
+        }
+        
+        .view-cart {
+            background-color: #FD5CA8;
+            color: white;
+        }
+
+        .view-cart:hover {
+            background-color: #FC408C;
+        }
+
+        /* Product Grid styling */
+        #product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        .product-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+            transition: box-shadow 0.3s;
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 15px;
+        }
+
+        .product-details h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+        }
+
+        .product-details p {
+            margin: 5px 0;
+        }
+
+        button {
+            background-color: #d4a373;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #b78859;
+        }
+
+        footer {
+            background-color: #f5e1da;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+            color: #333;
+        }
+
+        .customize-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .customize-section h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .customize-section textarea, 
+        .customize-section input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>OUR FLOWERS & CAKES PACKAGES</h1>
+        <div class="header-buttons">
+            <a href="index.html" class="home-button">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="cart.html" class="view-cart">
+                <i class="fas fa-shopping-cart"></i> View Cart
+            </a>
+        </div>
+    </header>
+
+    <section id="product-grid">
+        <!-- Products will be dynamically inserted here -->
+    </section>
+
+    <section class="customize-section">
+        <h2>Customize Your Order</h2>
+        <form id="customize-form">
+            <label for="colors">Desired Colors (comma separated):</label>
+            <input type="text" id="colors" name="colors" placeholder="e.g., Red, White">
+
+            <label for="flavors">Cake Flavors:</label>
+            <input type="text" id="flavors" name="flavors" placeholder="e.g., Vanilla, Chocolate">
+
+            <label for="message">Personalized Message:</label>
+            <textarea id="message" name="message" rows="4" placeholder="e.g., Happy Birthday!"></textarea>
+
+            <button type="submit">Submit Customization</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 NTLE Florist. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            const products = [
+                { name: 'MIXED BUNCHED & cake', description: 'Beautiful red roses.', price: 950, image: 'images/chart p1 (3) - copy.jpg' },
+                { name: 'MIXED BUNCHED & cake', description: 'Freshly picked roses.', price: 950, image: 'images/chart p1 - copy.jpg' },
+                { name: 'ROSES & cake', description: 'Premium quality roses.', price: 1250, image: 'images/chart p2 - copy.jpg' },
+                { name: 'ROSES & cake', description: 'Elegant roses bouquet.', price: 1250, image: 'images/chart p2 (2) - copy.jpg' },
+                { name: 'ROSES & cake', description: 'Exquisite rose collection.', price: 1250, image: 'images/chart p2 (3) - copy.jpg' },
+                { name: 'ROSES & cake', description: 'Luxury rose arrangement.', price: 1250, image: 'images/chart p2 (4) - copy.jpg' },
+                { name: 'ROSES & cake', description: 'Delicate roses bouquet.', price: 1250, image: 'images/chart p2.jpg' },
+                { name: 'ROSES & cake', description: 'Beautiful mixed flowers.', price: 1350, image: 'images/chart p3 (2).jpg' },
+                { name: 'ROSES & cake', description: 'Elegant mixed bunch.', price: 1350, image: 'images/chart p3.jpg' },
+                { name: 'ROSES & cake', description: 'Classic rose collection.', price: 1400, image: 'images/chart p4 (2).jpg' },
+                { name: 'ROSES & cake', description: 'Classic rose collection.', price: 1400, image: 'images/chart p4.jpg' },
+                { name: 'ROSES & cake', description: '40 Stems Of Roses, Champagne, Heart Cake & A1 Canvas Picture of Your Choice.', price: 3000, image: 'images/img-20240812-wa0029.jpg', champagne: true },
+                { name: 'ROSES & cake', description: 'Classic rose collection.', price: 1250, image: 'images/img-20240812-wa0022.jpg' },
+                { name: 'ROSES & cake', description: 'Classic rose collection.', price: 1250, image: 'images/img-20240812-wa0021.jpg' },
+            ];
+        
+            const productGrid = document.getElementById('product-grid');
+            productGrid.innerHTML = '';
+        
+            products.forEach((product) => {
+                const productHTML = `
+                    <div class="product-item">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-details">
+                            <h3>${product.name}</h3>
+                            <p>${product.description}</p>
+                            <p>Price: R${product.price.toFixed(2)}</p>
+                            <button onclick="addToCart('${product.name}', ${product.champagne || false})">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                productGrid.innerHTML += productHTML;
+            });
+        };
+        
+        function addToCart(productName, includesChampagne) {
+            const basePrice = 1250; // Example base price, adjust as needed
+            const champagneFee = 500; // Extra fee for champagne
+            let finalPrice = basePrice;
+
+            if (includesChampagne) {
+                finalPrice += champagneFee;
+            }
+
+            alert(`${productName} has been added to your cart. Final Price: R${finalPrice.toFixed(2)}`);
+            // Implement your cart logic here
+        }
+    </script>
+</body>
+</html>
